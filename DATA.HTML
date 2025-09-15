@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+</head>
+<body>
+  <h2>Weather App</h2>
+  <button onclick="getWeather()">Get Weather</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function getWeather() {
+      const latitude = "17.385";
+      const longitude = "78.4867";
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const temperature = data.current_weather.temperature;
+        const temperature_unit = data.current_weather_units.temperature;
+        const windspeed = data.current_weather.windspeed;
+        const windspeed_unit = data.current_weather_units.windspeed;
+
+        document.getElementById("output").textContent =
+          ` Current Temperature: ${temperature} ${temperature_unit}\n` +
+          `Current Windspeed: ${windspeed} ${windspeed_unit}`;
+      } catch (error) {
+        document.getElementById("output").textContent =
+          `Error fetching weather data: ${error}`;
+      }
+    }
+  </script>
+</body>
+</html>

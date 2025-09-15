@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REGISTRATION FORM</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #fff3e0);
+        margin: 0;
+        padding: 20px;
+      }
+
+      .main {
+        max-width: 600px;
+        margin: auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #00796b;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      input,
+      textarea,
+      button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"] {
+        width: auto;
+        margin-right: 5px;
+      }
+
+      button {
+        background-color: #00796b;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      button:hover {
+        background-color: #004d40;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 30px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #00796b;
+        color: white;
+      }
+
+      .delete-btn {
+        background-color: #e53935;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+
+      .delete-btn:hover {
+        background-color: #b71c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <h1>REGISTRATION FORM</h1>
+      <form id="regForm">
+        <label for="fullname">First Name</label>
+        <input
+          type="text"
+          id="fullname"
+          name="fullname"
+          placeholder="Enter your First Name"
+          required
+        />
+
+        <label for="lastname">Last Name</label>
+        <input
+          type="text"
+          id="lastname"
+          name="lastname"
+          placeholder="Enter your Last Name"
+          required
+        />
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required />
+
+        <label>Gender</label>
+        <input type="radio" id="male" name="gender" value="Male" />
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="Female" />
+        <label for="female">Female</label>
+        <input type="radio" id="others" name="gender" value="Others" />
+        <label for="others">Others</label>
+
+        <label>Skills (Languages Known)</label>
+        <input type="checkbox" id="telugu" name="skills" value="Telugu" />
+        <label for="telugu">Telugu</label>
+        <input type="checkbox" id="english" name="skills" value="English" />
+        <label for="english">English</label>
+        <input type="checkbox" id="hindi" name="skills" value="Hindi" />
+        <label for="hindi">Hindi</label>
+
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="Enter your Phone Number"
+          required
+        />
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your Email"
+          required
+        />
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your Password"
+          required
+          minlength="6"
+        />
+
+        <label for="address">Your Address</label>
+        <textarea
+          id="address"
+          name="address"
+          rows="4"
+          placeholder="Type your Address here..."
+          required
+        ></textarea>
+
+        <label for="photo">Upload Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*" />
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </form>
+    </div>
+
+    <table id="studentsTable" style="display: none">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>DOB</th>
+          <th>Gender</th>
+          <th>Skills</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentsBody"></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById("regForm");
+      const table = document.getElementById("studentsTable");
+      const tbody = document.getElementById("studentsBody");
+
+      window.onload = () => {
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        students.forEach((student) => addRow(student));
+        if (students.length > 0) {
+          table.style.display = "table";
+        }
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        let firstName = document.getElementById("fullname").value.trim();
+        let lastName = document.getElementById("lastname").value.trim();
+        let name = firstName + " " + lastName;
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value;
+        let dob = document.getElementById("dob").value;
+        let phone = document.getElementById("phone").value.trim();
+        let address = document.getElementById("address").value.trim();
+
+        let genderEl = document.querySelector('input[name="gender"]:checked');
+        if (!genderEl) {
+          alert("Please select gender!");
+          return;
+        }
+        let gender = genderEl.value;
+
+        let skillsEls = document.querySelectorAll(
+          'input[name="skills"]:checked'
+        );
+        if (skillsEls.length === 0) {
+          alert("Select at least one skill!");
+          return;
+        }
+        let skills = Array.from(skillsEls).map((el) => el.value);
+
+        if (firstName === "" || lastName === "") {
+          alert("Please enter your full name.");
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          alert("Enter a valid email!");
+          return;
+        }
+
+        if (password.length < 6) {
+          alert("Password must be at least 6 characters!");
+          return;
+        }
+
+        const today = new Date();
+        const dobDate = new Date(dob);
+        if (dobDate >= today) {
+          alert("Date of birth cannot be today or in the future!");
+          return;
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+          alert("Enter a valid 10-digit phone number!");
+          return;
+        }
+
+        if (address === "") {
+          alert("Address cannot be empty!");
+          return;
+        }
+
+        let student = { name, email, dob, gender, skills, phone, address };
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        students.push(student);
+        localStorage.setItem("students", JSON.stringify(students));
+
+        addRow(student);
+        table.style.display = "table";
+        form.reset();
+      });
+
+      function addRow(student) {
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+        <td>${student.name}</td>
+        <td>${student.email}</td>
+        <td>${student.dob}</td>
+        <td>${student.gender}</td>
+        <td>${student.skills.join(", ")}</td>
+        <td>${student.phone}</td>
+        <td>${student.address}</td>
+        <td><button class="delete-btn">Delete</button></td>
+      `;
+
+        row.querySelector(".delete-btn").addEventListener("click", () => {
+          row.remove();
+          let students = JSON.parse(localStorage.getItem("students")) || [];
+          students = students.filter(
+            (s) => !(s.email === student.email && s.name === student.name)
+          );
+          localStorage.setItem("students", JSON.stringify(students));
+          if (tbody.children.length === 0) {
+            table.style.display = "none";
+          }
+        });
+        tbody.appendChild(row); 
+      }
+    </script>
+  </body>
+</html>

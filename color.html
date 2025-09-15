@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mouse Move Color Changer</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        transition: background-color 0.3s ease;
+      }
+      button {
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="startbtn">Start</button>
+    <button id="stopbtn">Stop</button>
+
+    <script>
+      const startBtn = document.getElementById("startbtn");
+      const stopBtn = document.getElementById("stopbtn");
+      let isColorChanging = false;
+
+      function random(max) {
+        return Math.floor(Math.random() * max);
+      }
+
+      function changeBackground() {
+        const r = random(255);
+        const g = random(255);
+        const b = random(255);
+        document.body.style.backgroundColor =
+          "rgb(" + r + ", " + g + "," + b + ")";
+      }
+
+
+      startBtn.addEventListener("click", () => {
+        document.addEventListener("mousemove", changeBackground);
+      });
+
+      stopBtn.addEventListener("click", () => {
+        document.removeEventListener("mousemove", changeBackground);
+      });
+    </script>
+  </body>
+</html>
